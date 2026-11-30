@@ -196,13 +196,19 @@ export default class AiNotice {
 
     _onClose(e) {
         e.preventDefault();
-        const banner = document.getElementById(AI_NOTICE_ID);
-        const hadFocus = Boolean(banner?.contains(document.activeElement));
+        const button = e.currentTarget;
+        // Keyboard activation (Enter/Space) fires a click with detail 0; a pointer
+        // click counts its clicks. Browsers also focus a button on mouse click, so
+        // "had focus" alone would move focus, and show the heading's focus ring,
+        // after a mouse close too.
+        const keyboardClose = document.activeElement === button &&
+            (e.detail === 0 || button.matches(':focus-visible'));
         this.dismiss();
         this.remove();
-        // The focused close button is gone: hand focus to the current block's heading
-        // (the same target block navigation uses), without scrolling the page.
-        if (hadFocus) this._focusCurrentBlock();
+        // After a keyboard close the focused button is gone: hand focus to the current
+        // block's heading (the same target block navigation uses), without scrolling.
+        // A mouse close leaves focus alone.
+        if (keyboardClose) this._focusCurrentBlock();
     }
 
     _focusCurrentBlock() {
