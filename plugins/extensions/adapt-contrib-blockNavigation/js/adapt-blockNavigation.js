@@ -2,6 +2,7 @@ import Adapt from 'core/js/adapt';
 import BlockNavigationView from './adapt-blockNavigationView';
 import ChatView from './ChatView';
 import ChapterJump, {isPreview, previewStartIndex} from './ChapterJump';
+import AiNotice, {AI_NOTICE_ID} from './AiNotice';
 import data from 'core/js/data';
 import a11y from 'core/js/a11y';
 
@@ -30,6 +31,9 @@ class BlockNavigation extends Backbone.Controller {
 
         this.listenTo(Adapt, 'pageView:ready', this.onPageReady);
         console.log('[blockNavigation] initializing; listening for pageView:ready');
+        // Dismissible course note on AI-made content. Created right after the
+        // pageView:ready listener above, so its own pageView:ready handler runs second.
+        this.aiNotice = new AiNotice(this);
         this.listenTo(Adapt, 'router:page', this.onPageChange);
         this.listenTo(Adapt.components, 'change:_isComplete', this.onComponentComplete);
         this.listenTo(Adapt, 'contentSelector:changed', this.onContentSelectorChanged);
@@ -727,8 +731,11 @@ class BlockNavigation extends Backbone.Controller {
         Adapt.trigger('contentSelector:changed');
         // Scroll focus to first matching span
         const selector = `.localized-content.locale-${loc}.proficiency-${prof}`;
-        const matchingSpans = document.querySelectorAll(selector);
-        if (!chapterId && matchingSpans && matchingSpans.length > 0) {
+        // The AI notice banner carries localized spans too, in the top bar ahead of the
+        // content; it is never the scroll target.
+        const matchingSpans = Array.from(document.querySelectorAll(selector))
+            .filter(span => !span.closest(`#${AI_NOTICE_ID}`));
+        if (!chapterId && matchingSpans.length > 0) {
             const targetContainer = matchingSpans[0].closest('.component') || matchingSpans[0].closest('[data-adapt-id]') || matchingSpans[0];
             try {
                 targetContainer.scrollIntoView({behavior: 'smooth', block: 'start'});
