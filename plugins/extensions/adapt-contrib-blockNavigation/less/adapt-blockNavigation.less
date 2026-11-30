@@ -884,7 +884,7 @@
 // Course note on AI-made content (js/AiNotice.js)
 // =====================
 // One quiet line at the bottom of the settings row, right above the title bar,
-// as wide as the content. The icon's image comes from the theme (the same "AI"
+// as wide as the title bar. The icon's image comes from the theme (the same "AI"
 // icon as the image label); without it the icon slot simply stays empty.
 .bn-ai-notice {
   display: flex;
@@ -939,7 +939,8 @@
 
 // The settings row has no bottom padding or border, so the banner's bottom
 // margin would collapse through it and the gap would show the top bar's
-// title-bar colour instead of the page background.
-.block-navigation-content-settings-container:has(> .bn-ai-notice) {
+// title-bar colour instead of the page background. AiNotice.attach() marks
+// the row with this class while the banner is in it.
+.block-navigation-content-settings-container.has-ai-notice {
   display: flow-root;
 }
