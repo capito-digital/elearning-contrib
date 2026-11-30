@@ -879,3 +879,67 @@
     display: none;
   }
 }
+
+// =====================
+// Course note on AI-made content (js/AiNotice.js)
+// =====================
+// One quiet line at the bottom of the settings row, right above the title bar,
+// as wide as the content. The icon's image comes from the theme (the same "AI"
+// icon as the image label); without it the icon slot simply stays empty.
+.bn-ai-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.5rem;
+  background-color: @content-background-color;
+  color: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+
+  &__icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &__text {
+    flex: 1 1 auto;
+    margin: 0;
+    opacity: 0.85;
+  }
+
+  &__close {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.06);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px rgba(10, 120, 209, 0.35);
+    }
+  }
+}
+
+// The settings row has no bottom padding or border, so the banner's bottom
+// margin would collapse through it and the gap would show the top bar's
+// title-bar colour instead of the page background.
+.block-navigation-content-settings-container:has(> .bn-ai-notice) {
+  display: flow-root;
+}

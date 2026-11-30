@@ -2,6 +2,7 @@ import Adapt from 'core/js/adapt';
 import BlockNavigationView from './adapt-blockNavigationView';
 import ChatView from './ChatView';
 import ChapterJump, {isPreview, previewStartIndex} from './ChapterJump';
+import AiNotice from './AiNotice';
 import data from 'core/js/data';
 import a11y from 'core/js/a11y';
 
@@ -30,6 +31,9 @@ class BlockNavigation extends Backbone.Controller {
 
         this.listenTo(Adapt, 'pageView:ready', this.onPageReady);
         console.log('[blockNavigation] initializing; listening for pageView:ready');
+        // Dismissible course note on AI-made content. Created right after the
+        // pageView:ready listener above, so its own pageView:ready handler runs second.
+        this.aiNotice = new AiNotice(this);
         this.listenTo(Adapt, 'router:page', this.onPageChange);
         this.listenTo(Adapt.components, 'change:_isComplete', this.onComponentComplete);
         this.listenTo(Adapt, 'contentSelector:changed', this.onContentSelectorChanged);
